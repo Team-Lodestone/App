@@ -7,43 +7,56 @@
  */
 #ifndef LODESTONE_GUIOPTION_H
 #define LODESTONE_GUIOPTION_H
+#include <filesystem>
 #include <QWidget>
 #include <functional>
-#include <string>
 
 namespace lodestone::app::gui::option {
-    template <typename T>
+    template<typename T>
     class GuiOption;
 
     class IGuiOption {
     public:
         virtual ~IGuiOption() = default;
 
-        explicit constexpr IGuiOption(const std::string &name, const std::string &description) : m_displayName(name), m_description(description) {};
+        explicit IGuiOption(
+            const std::function<QString()> &name,
+            const std::function<QString()> &description
+        ) : m_displayName(name), m_description(description) {
+        }
 
-        template <typename T> GuiOption<T> *asOptionType() {
+        template<typename T>
+        GuiOption<T> *asOptionType() {
             return dynamic_cast<GuiOption<T> *>(this);
         }
 
-        const std::string &displayName() const {
-            return this->m_displayName;
+        [[nodiscard]] QString displayName() const {
+            return this->m_displayName();
         }
 
-        const std::string &description() const {
-            return this->m_description;
+        [[nodiscard]] QString description() const {
+            return this->m_description();
         }
 
         virtual QWidget *getWidget(QWidget *parent = nullptr) = 0;
 
     protected:
-        const std::string m_displayName;
-        const std::string m_description;
+        const std::function<QString()> m_displayName;
+        const std::function<QString()> m_description;
     };
 
-    template <typename T>
+    template<typename T>
     class GuiOption : public IGuiOption {
     public:
-        constexpr GuiOption(const std::string &name, const std::string &description, std::function<T()> getter, std::function<void(T)> setter) : IGuiOption(name, description), m_getter(getter), m_setter(setter) {}
+        GuiOption(
+            const std::function<QString()> &name,
+            const std::function<QString()> &description,
+            std::function<T()> getter,
+            std::function<void(T)> setter
+        ) : IGuiOption(name, description),
+            m_getter(std::move(getter)),
+            m_setter(std::move(setter)) {
+        }
 
         T operator()() {
             return this->get();
@@ -66,14 +79,28 @@ namespace lodestone::app::gui::option {
         const std::function<void(T)> m_setter;
     };
 
-    template <typename T>
+    template<typename T>
     class GuiOptionWithPresets : public GuiOption<T> {
     public:
-        constexpr GuiOptionWithPresets(const std::string &name, const std::string &description, const std::function<T()> &getter, const std::function<void(T)> &setter, const std::initializer_list<T> &presets) : GuiOption<T>(name, description, getter, setter), m_presets(presets) {}
+        GuiOptionWithPresets(
+            const std::function<QString()> &name,
+            const std::function<QString()> &description,
+            std::function<std::filesystem::path()> getter,
+            std::function<void(std::filesystem::path)> setter,
+            const std::initializer_list<std::filesystem::path> &presets
+        ) : GuiOption<std::filesystem::path>(
+                name,
+                description,
+                std::move(getter),
+                std::move(setter)
+            ),
+            m_presets(presets) {
+        }
 
         const std::vector<T> &presets() const {
             return this->m_presets;
         }
+
     protected:
         const std::vector<T> m_presets;
     };

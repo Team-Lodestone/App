@@ -14,7 +14,7 @@ namespace lodestone::app::options::manager {
     public:
         NativeOptionsManager();
 
-        void load() override;
+        void load(LodestoneApp &app) override;
         void save() override;
         void backup() override;
     private:

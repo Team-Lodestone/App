@@ -20,12 +20,16 @@ namespace lodestone::app::gui::screen {
 
     protected:
         explicit Screen(LodestoneApp *app, QWidget *parent = nullptr);
+        void changeEvent(QEvent *event) override;
+
+        LodestoneApp *m_app;
     public:
         virtual std::optional<QIcon> getIcon();
         virtual QString getTitle() = 0;
 
-    protected:
-        LodestoneApp *m_app;
+        void bindTranslation(std::function<void()> updater);
+    private:
+        std::vector<std::function<void()>> m_retranslators;
     };
 }
 

@@ -20,6 +20,7 @@
 #include "Lodestone.App/options/manager/OptionsManager.h"
 
 #include <filesystem>
+#include <qtranslator.h>
 
 #include <LodestoneCoreExt/plugin/LodestoneAppExtension.h>
 
@@ -80,6 +81,8 @@ namespace lodestone::app {
 
         void notifyPluginInitialized(const LodestoneAppExtension *plugin);
 
+        void setLanguage(const QLocale &locale);
+
     signals:
         void extensionInitialized(const lodestone::core::LodestoneExtension *extension);
         void pluginInitialized(const LodestoneAppExtension *plugin);
@@ -90,6 +93,9 @@ namespace lodestone::app {
 
         QApplication m_application;
         gui::LodestoneWindow m_window;
+
+        QTranslator m_baseTranslator;
+        QTranslator m_localeTranslator;
     };
 } // app
 // lodestone

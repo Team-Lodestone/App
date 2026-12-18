@@ -17,6 +17,8 @@
 
 #include <qicon.h>
 
+#include "Lodestone.App/gui/screen/screens/NbtEditorScreen.h"
+
 namespace lodestone::app::gui::screen::screens {
     MainScreen::MainScreen(LodestoneApp *app, QWidget *parent) : Screen(app, parent) {
         this->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
@@ -26,7 +28,7 @@ namespace lodestone::app::gui::screen::screens {
         this->m_layout->setAlignment(Qt::AlignTop);
 
         //INNER LAYOUT INIT
-        auto innerLayout = new QVBoxLayout();
+        const auto innerLayout = new QVBoxLayout();
         innerLayout->setAlignment(Qt::AlignTop | Qt::AlignHCenter);
         this->m_layout->addLayout(innerLayout);
 
@@ -34,19 +36,33 @@ namespace lodestone::app::gui::screen::screens {
         innerLayout->addWidget(new widgets::TitleWidget());
 
         const QIcon conversionIcon = QIcon::fromTheme("sync-synchronizing");
-        QPushButton *conversionButton = (new widgets::OpenTabButton(
-            &this->m_app->window(),
-            [this] {
-                return this->m_app->window().aboutScreen;
-            },
-        this
-        ))
-        ->withIcon(conversionIcon)
-        ->withTooltip("Edit and/or convert a world from one format to another")
-        ->withText("Load world");
+        auto *conversionButton = (new widgets::OpenTabButton(
+                    &this->m_app->window(),
+                    [this] {
+                        return this->m_app->window().aboutScreen;
+                    },
+                    this
+                ))
+                ->withIcon(conversionIcon);
         conversionButton->setDisabled(true); // until time to impl
 
+        auto *nbtEditorButton = (new widgets::OpenTabButton(
+            &this->m_app->window(),
+            [this] {
+                return new NbtEditorScreen(this->m_app);
+            },
+            this
+        ));
+        this->bindTranslation([conversionButton, nbtEditorButton] {
+            conversionButton->withTooltip(tr("Edit and/or convert a world from one format to another"))
+                    ->withText(tr("Load world"));
+
+            nbtEditorButton->withTooltip(tr("Edit NBT files"))
+                    ->withText(tr("NBT Editor"));
+        });
+
         innerLayout->addWidget(conversionButton);
+        innerLayout->addWidget(nbtEditorButton);
 
         // TOOLBAR INIT
         this->m_toolbar = new QHBoxLayout(this);
@@ -61,8 +77,8 @@ namespace lodestone::app::gui::screen::screens {
             [this] {
                 return this->m_app->window().aboutScreen;
             },
-        this
-        ))->withIcon(aboutIcon)->withIconSize({24, 24})->withTooltip("About")->withFixedSize({36, 36});
+            this
+        ))->withIcon(aboutIcon)->withIconSize({24, 24})->withTooltip(tr("About"))->withFixedSize({36, 36});
 
         const QIcon optionsIcon = QIcon::fromTheme("configure");
         QPushButton *optionsButton = (new widgets::OpenTabButton(
@@ -70,8 +86,8 @@ namespace lodestone::app::gui::screen::screens {
             [this] {
                 return new OptionsScreen(this->m_app);
             },
-        this
-        ))->withIcon(optionsIcon)->withIconSize({24, 24})->withTooltip("Options")->withFixedSize({36, 36});
+            this
+        ))->withIcon(optionsIcon)->withIconSize({24, 24})->withTooltip(tr("Options"))->withFixedSize({36, 36});
 
         this->m_toolbar->addWidget(versionLabel);
         this->m_toolbar->addWidget(optionsButton);

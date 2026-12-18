@@ -15,7 +15,7 @@ namespace lodestone::app::options::manager {
     public:
         virtual ~OptionsManager() = default;
 
-        virtual void load() = 0;
+        virtual void load(LodestoneApp &app) = 0;
         virtual void save() = 0;
         virtual void backup() = 0;
 

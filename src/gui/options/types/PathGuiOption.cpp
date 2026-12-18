@@ -15,7 +15,7 @@
 
 namespace lodestone::app::gui::option::types {
     QWidget *PathGuiOption::getWidget(QWidget *parent) {
-        widgets::OptionWidget *optionWidget = new widgets::OptionWidget(this, parent);
+        auto optionWidget = new widgets::OptionWidget(this, parent);
 
         QVBoxLayout *layout = optionWidget->mainLayout();
 
@@ -44,7 +44,7 @@ namespace lodestone::app::gui::option::types {
             p.make_preferred();
 
             if (std::filesystem::exists(p) && !std::filesystem::is_directory(p)) {
-                optionWidget->setErrorMessage("Path is not a directory");
+                optionWidget->setErrorMessage(tr("Path is not a directory"));
                 optionWidget->setErrorVisible(true);
                 return;
             }

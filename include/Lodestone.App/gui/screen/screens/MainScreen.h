@@ -17,7 +17,8 @@ namespace lodestone::app {
 }
 
 namespace lodestone::app::gui::screen::screens {
-    class MainScreen : public screen::Screen {
+    class MainScreen : public Screen {
+        Q_OBJECT
     public:
         explicit MainScreen(LodestoneApp *app, QWidget *parent = nullptr);
 

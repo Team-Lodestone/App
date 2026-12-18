@@ -14,7 +14,7 @@
 
 namespace lodestone::app::gui::widgets {
   TitleWidget::TitleWidget(QWidget* parent) {
-    QLabel *titleLabel = new QLabel("Project Lodestone");
+    QLabel *titleLabel = new QLabel(tr("Project Lodestone"));
     titleLabel->setStyleSheet("font-size: 24px;");
 
     QLabel *versionLabel = new QLabel(QString::fromStdString(LodestoneApp::VERSION.toString()));

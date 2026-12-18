@@ -13,6 +13,8 @@
 #include <nlohmann/json.hpp>
 
 namespace lodestone::app {
+    class LodestoneApp;
+
     class Options {
     protected:
         Options();
@@ -24,9 +26,10 @@ namespace lodestone::app {
 
         static Options fromDefault();
 
+        std::string language;
         std::filesystem::path extensionsPath;
 
-        void registerGuiOptions();
+        void registerGuiOptions(LodestoneApp &app);
 
         gui::option::GuiOptionRegistry &guiOptions() {
             return this->m_guiOptions;

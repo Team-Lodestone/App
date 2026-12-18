@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.App VERSION 1.0.0)
-set(PROJECT_VERSION_DEV 26) # used for dev versions, otherwise blank
+set(PROJECT_VERSION_DEV 27) # used for dev versions, otherwise blank
 
 set(CMAKE_CXX_STANDARD 23)
 
@@ -40,14 +40,23 @@ file(GLOB_RECURSE FILES CONFIGURE_DEPENDS ${GLOB_PATHS})
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/fetchDeps.cmake)
 
 if (EMSCRIPTEN)
-    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Concurrent)
+    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Concurrent LinguistTools)
 else()
-    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Concurrent DBus)
+    find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui Concurrent DBus LinguistTools)
 endif()
-qt_standard_project_setup()
-set(CMAKE_AUTORCC ON)
+qt_standard_project_setup(
+        I18N_SOURCE_LANGUAGE en
+        I18N_TRANSLATED_LANGUAGES en es
+)
 
 qt_add_executable(Lodestone.App ${FILES})
+
+qt_add_translations(
+        Lodestone.App
+        TS_FILE_BASE LodestoneApp
+        TS_FILE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/rsrc/i18n"
+        RESOURCE_PREFIX "/rsrc/i18n"
+)
 
 set_target_properties(Lodestone.App PROPERTIES ENABLE_EXPORTS TRUE)
 

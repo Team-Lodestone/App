@@ -11,7 +11,6 @@
 #include "Lodestone.App/util/Environment.h"
 
 #include <fstream>
-#include <system_error>
 
 namespace lodestone::app::options::manager {
     NativeOptionsManager::NativeOptionsManager() {
@@ -19,7 +18,7 @@ namespace lodestone::app::options::manager {
         this->m_optionsFilePath = LodestoneApp::getOptionsPath();
     }
 
-    void NativeOptionsManager::load() {
+    void NativeOptionsManager::load(LodestoneApp &app) {
         if (!std::filesystem::exists(this->m_optionsFilePath))
             return; // todo exception ig
 
@@ -27,7 +26,7 @@ namespace lodestone::app::options::manager {
         f.exceptions(std::ios::failbit | std::ios::badbit);
 
         this->m_options = Options::fromJson(f);
-        this->m_options.registerGuiOptions(); // I do not know why, but putting it in Options::fromDefault causes a segfault when trying to call the getters and setters.
+        this->m_options.registerGuiOptions(app); // I do not know why, but putting it in Options::fromDefault causes a segfault when trying to call the getters and setters.
 
         this->optionsLoadedEvent.notify();
     }

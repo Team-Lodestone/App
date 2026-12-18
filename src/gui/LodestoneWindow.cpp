@@ -52,4 +52,17 @@ namespace lodestone::app::gui {
 
         return t;
     }
+
+
+    void LodestoneWindow::changeEvent(QEvent *event) {
+        if (event->type() == QEvent::LanguageChange) {
+            for (int i = 0; i < this->m_tabs->count(); ++i) {
+                if (auto *screen = qobject_cast<screen::Screen *>(this->m_tabs->widget(i))) {
+                    this->m_tabs->setTabText(i, screen->getTitle());
+                }
+            }
+        }
+
+        QMainWindow::changeEvent(event);
+    }
 }

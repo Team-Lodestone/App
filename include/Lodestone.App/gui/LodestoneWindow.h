@@ -52,6 +52,10 @@ namespace lodestone::app::gui {
 
         screen::screens::MainScreen *mainScreen;
         screen::screens::AboutScreen *aboutScreen;
+
+    protected:
+        void changeEvent(QEvent *event) override;
+
     private:
         LodestoneApp *m_app;
 

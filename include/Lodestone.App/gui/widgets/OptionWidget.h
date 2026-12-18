@@ -30,6 +30,10 @@ namespace lodestone::app::gui::widgets {
 
         void setErrorMessage(const QString &string) const;
         void setErrorVisible(bool visible) const;
+        void addCustomWidget(QWidget *widget) const;
+
+        void retranslate() const;
+
     private:
         QVBoxLayout *m_layout;
 
@@ -39,6 +43,8 @@ namespace lodestone::app::gui::widgets {
         QHBoxLayout *m_groupBoxFooterLayout;
 
         QLabel *m_errorLabel;
+        QLabel *m_descriptionLabel;
+        const option::IGuiOption * m_option;
     };
 }
 

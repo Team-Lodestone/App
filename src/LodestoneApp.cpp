@@ -76,7 +76,10 @@ namespace lodestone::app {
         });
 
         this->m_optionsManager->backup();
-        this->m_optionsManager->load();
+        this->m_optionsManager->load(*this);
+
+        const std::string &savedLang = this->m_optionsManager->options().language;
+        this->setLanguage(savedLang.empty() ? QLocale() : QLocale(QString::fromStdString(savedLang)));
 
         this->m_optionsManager->save();
 
@@ -142,6 +145,22 @@ namespace lodestone::app {
 
     void LodestoneApp::notifyPluginInitialized(const LodestoneAppExtension *plugin) {
         emit this->pluginInitialized(plugin);
+    }
+
+    void LodestoneApp::setLanguage(const QLocale &locale) {
+        if (this->m_baseTranslator.isEmpty()) {
+            if (this->m_baseTranslator.load(QLocale(QLocale::English), QStringLiteral("LodestoneApp"), QStringLiteral("_"), QStringLiteral(":/rsrc/i18n"))) {
+                this->m_application.installTranslator(&this->m_baseTranslator);
+            }
+        }
+
+        this->m_application.removeTranslator(&this->m_localeTranslator);
+
+        if (locale.language() != QLocale::English || locale.territory() != QLocale::UnitedStates) {
+            if (this->m_localeTranslator.load(locale, QStringLiteral("LodestoneApp"), QStringLiteral("_"), QStringLiteral(":/rsrc/i18n"))) {
+                this->m_application.installTranslator(&this->m_localeTranslator);
+            }
+        }
     }
 } // app
 

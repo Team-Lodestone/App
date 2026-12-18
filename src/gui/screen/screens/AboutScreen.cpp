@@ -44,14 +44,14 @@ namespace lodestone::app::gui::screen::screens {
         this->m_registeredExtensions = new QVBoxLayout();
         connect(app, &LodestoneApp::extensionInitialized, this, &AboutScreen::onExtensionRegistered);
 
-        const auto registeredExtensionsContainer = new QGroupBox("Registered Extensions", this);
+        const auto registeredExtensionsContainer = new QGroupBox(tr("Registered Extensions"), this);
         registeredExtensionsContainer->setLayout(this->m_registeredExtensions);
 
         //REGISTERED PLUGINS INIT
         this->m_registeredPlugins = new QVBoxLayout();
         connect(app, &LodestoneApp::pluginInitialized, this, &AboutScreen::onPluginRegistered);
 
-        const auto registeredPluginsContainer = new QGroupBox("Registered Plugins", this);
+        const auto registeredPluginsContainer = new QGroupBox(tr("Registered Plugins"), this);
         registeredPluginsContainer->setLayout(this->m_registeredPlugins);
 
         this->m_layout->addWidget(registeredExtensionsContainer);
@@ -63,7 +63,7 @@ namespace lodestone::app::gui::screen::screens {
     }
 
     QString AboutScreen::getTitle() {
-        return "About";
+        return tr("About");
     }
 
     std::optional<QIcon> AboutScreen::getIcon() {

@@ -13,11 +13,11 @@
 #include <iostream>
 
 namespace lodestone::app::gui::widgets {
-    OptionWidget::OptionWidget(const option::IGuiOption *option, QWidget *parent) : QWidget(parent) {
+    OptionWidget::OptionWidget(const option::IGuiOption *option, QWidget *parent) : QWidget(parent), m_option(option) {
         this->m_layout = new QVBoxLayout(this);
 
         // init groupbox
-        this->m_groupBox = new QGroupBox(QString::fromStdString(option->displayName()));
+        this->m_groupBox = new QGroupBox(option->displayName());
 
         // init groupbox layout
         this->m_groupBoxLayout = new QVBoxLayout();
@@ -29,8 +29,8 @@ namespace lodestone::app::gui::widgets {
         this->m_groupBoxFooterLayout = new QHBoxLayout();
 
         //add main gb children
-        const QString description = QString::fromStdString(option->description());
-        this->m_groupBoxMainLayout->addWidget(new QLabel(description));
+        this->m_descriptionLabel = new QLabel(option->description());
+        this->m_groupBoxMainLayout->addWidget(this->m_descriptionLabel);
 
         //add gb footer children
         this->m_errorLabel = new QLabel();
@@ -57,5 +57,14 @@ namespace lodestone::app::gui::widgets {
 
     void OptionWidget::setErrorVisible(const bool visible) const {
         this->m_errorLabel->setVisible(visible);
+    }
+
+    void OptionWidget::addCustomWidget(QWidget *widget) const {
+        this->m_groupBoxMainLayout->addWidget(widget);
+    }
+
+    void OptionWidget::retranslate() const {
+        this->m_groupBox->setTitle(this->m_option->displayName());
+        this->m_descriptionLabel->setText(this->m_option->description());
     }
 }

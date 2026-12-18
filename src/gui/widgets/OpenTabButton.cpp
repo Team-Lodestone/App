@@ -1,4 +1,4 @@
-/** @file TabOpenButton.cpp
+/** @file OpenTabButton.cpp
  *
  * @author DexrnZacAttack
  * @date 3/20/26
